@@ -43,7 +43,7 @@ try {
   const heroTitle = await text('.hero h2')
   check('首页 hero 渲染', heroTitle.includes('题库'), heroTitle.replace(/\s+/g, ' '))
   const navCount = await page.locator('.nav-item').count()
-  check('侧边导航 10 项', navCount === 10, String(navCount))
+  check('侧边导航 11 项', navCount === 11, String(navCount))
   const bankOptions = await page.locator('.bank-picker select option').count()
   check('内置题库已注入', bankOptions >= 2, String(bankOptions))
   await page.screenshot({ path: join(OUT, '01-home.png'), fullPage: false })
@@ -212,6 +212,26 @@ try {
   check('导入后题库数 +1', bankCards === 3, String(bankCards))
   await page.screenshot({ path: join(OUT, '07-banks-after-import.png') })
 
+  /* ---------- 8b. 题库库（内置题库包） ---------- */
+  await go('#/library', '.pack-grid')
+  const packCards = await page.locator('.pack-card').count()
+  check('题库库列出 6 套题库包', packCards === 6, String(packCards))
+  const packText = await text('.pack-grid')
+  check('题库包显示题型分布', packText.includes('单选题') && packText.includes('题'), packText.replace(/\s+/g, ' ').slice(0, 50))
+  await page.screenshot({ path: join(OUT, '08-library.png') })
+  const firstPack = page.locator('.pack-card').first()
+  const firstPackName = await firstPack.locator('h3').innerText()
+  await firstPack.getByRole('button', { name: /导入题库|重新导入/ }).click()
+  await page.waitForSelector('.alert.ok', { timeout: 15000 })
+  const okMsg = await text('.alert.ok')
+  check('导入题库包成功', okMsg.includes('已导入'), okMsg.replace(/\s+/g, ' ').slice(0, 40))
+  check('卡片标记已导入', (await firstPack.locator('.tag-ok').count()) === 1, firstPackName)
+  await go('#/banks', '.bank-card')
+  const bankCardsAfterPack = await page.locator('.bank-card').count()
+  check('题库管理新增该题库', bankCardsAfterPack === 4, String(bankCardsAfterPack))
+  const banksText = await text('.bank-list')
+  check('新题库可在题库页看到', banksText.includes(firstPackName.trim()), firstPackName.trim())
+
   /* ---------- 9. 设置与持久化 ---------- */
   await go('#/settings', '.theme-cards')
   await page.locator('.theme-card', { hasText: '深色' }).click()
@@ -226,8 +246,8 @@ try {
     const raw = localStorage.getItem('shiroha_quiz_web_v1')
     return raw ? JSON.parse(raw).banks.length : 0
   })
-  check('localStorage 持久化 3 套题库', persistedBanks === 3, String(persistedBanks))
-  await page.screenshot({ path: join(OUT, '08-settings-dark.png') })
+  check('localStorage 持久化 4 套题库', persistedBanks === 4, String(persistedBanks))
+  await page.screenshot({ path: join(OUT, '09-settings-dark.png') })
 
   /* ---------- 10. 答对自动下一题 ---------- */
   await go('#/practice', '.form-grid')

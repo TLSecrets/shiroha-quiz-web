@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
 import BanksView from './views/BanksView.vue'
 import ImportView from './views/ImportView.vue'
+import LibraryView from './views/LibraryView.vue'
 import PracticeView from './views/PracticeView.vue'
 import ExamView from './views/ExamView.vue'
 import WrongbookView from './views/WrongbookView.vue'
@@ -16,6 +17,7 @@ export const router = createRouter({
     { path: '/', name: 'home', component: HomeView, meta: { title: '首页' } },
     { path: '/banks', name: 'banks', component: BanksView, meta: { title: '题库管理' } },
     { path: '/import', name: 'import', component: ImportView, meta: { title: '导入题库' } },
+    { path: '/library', name: 'library', component: LibraryView, meta: { title: '题库库' } },
     { path: '/practice', name: 'practice', component: PracticeView, meta: { title: '刷题练习' } },
     { path: '/exam', name: 'exam', component: ExamView, meta: { title: '模拟考试' } },
     { path: '/wrong', name: 'wrong', component: WrongbookView, meta: { title: '错题本' } },

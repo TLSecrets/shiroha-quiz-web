@@ -12,6 +12,7 @@ const nav = [
   { to: '/', label: '首页', icon: '⌂' },
   { to: '/banks', label: '题库管理', icon: '▤' },
   { to: '/import', label: '导入题库', icon: '⇪' },
+  { to: '/library', label: '题库库', icon: '⌸' },
   { to: '/practice', label: '刷题练习', icon: '✎' },
   { to: '/exam', label: '模拟考试', icon: '⏱' },
   { to: '/wrong', label: '错题本', icon: '✗', badge: () => stats.value.wrongCount },

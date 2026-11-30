@@ -580,6 +580,24 @@ code { background: var(--card-strong); padding: 1px 5px; border-radius: 5px; fon
   .bar-row { grid-template-columns: 90px minmax(60px, 1fr) auto; }
 }
 
+
+/* ---------------- 题库库 ---------------- */
+.tag-ok { background: var(--ok-soft); color: var(--ok); }
+.tag-warn { background: var(--warn-soft); color: var(--warn); }
+.tag.muted { background: var(--card-strong); color: var(--muted); }
+
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+.pack-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.pack-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pack-head h3 { font-size: 16px; }
+.pack-card .row-actions { margin-top: auto; padding-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.storage-line { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--line); flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .pack-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 560px) {
   .topbar-actions .bank-picker { display: none; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -18,7 +18,7 @@
 | 路由 | vue-router 4（hash 模式） | 免服务端 rewrite，GitHub Pages 可直接跑 |
 | 公式 | KaTeX 0.16 | 题干/选项/解析里的 `$...$`、`$$...$$`、`\(...\)` 渲染 |
 | 存储 | localStorage 单键 `shiroha_quiz_web_v1` | 全量状态（题库/错题/收藏/记录/设置）一次写盘，250ms 去抖 |
-| 测试 | playwright-core + 本机 Edge | `scripts/e2e.mjs`，35 项断言覆盖全部核心流程 |
+| 测试 | playwright-core + 本机 Edge | `scripts/e2e.mjs`，41 项断言覆盖全部核心流程 |
 
 ## 功能
 
@@ -26,6 +26,22 @@
 - 导入：粘贴文本 / 选择文件（`.txt` `.md` `.json` `.csv`），解析后先预览（前 50 题 + 问题清单）再入库
 - 管理：新建空题库、重命名、改简介、设为当前、导出单库 JSON、删除；题目检索（题干/选项/分类）、按题型筛选、查看、逐题删除
 - 内置两套演示题库：`示例题库 · 全题型`（8 题，覆盖单选/多选/判断/单空/多空/简答/六选项）与 `大学生心理健康（2026 秋）`（250 题真题库）
+- **题库库**（`#/library`）：6 套内置课程题库包共 1049 题，卡片式一键导入 / 全部导入，导入后即出现在题库管理里
+
+**题库库内置题库包（`public/packs/`，按需 fetch，不进首屏包）**
+
+| 包 | 名称 | 题量 | 题型分布 | 体积 |
+| --- | --- | --- | --- | --- |
+| `xigai.json` | 习概 | 337 | 单选 197 / 多选 56 / 判断 84 | 113 KB |
+| `japanese.json` | 大学日语Ⅲ | 303 | 单选 238 / 填空 65 | 93 KB |
+| `rtos.json` | 实时操作系统 | 72 | 填空 46 / 单选 26 | 39 KB |
+| `embed.json` | 嵌入式应用开发 | 167 | 单选 99 / 判断 42 / 填空 15 / 多选 11 | 52 KB |
+| `comm.json` | 通信系统原理 | 70 | 判断 34 / 单选 32 / 简答 4 | 23 KB |
+| `qingxing.json` | 青星赛心理健康 | 100 | 单选 100 | 35 KB |
+| — | **合计** | **1049** | 单选 772 / 判断 269 / 多选 134 / 填空 128 / 简答 6 | 355 KB |
+
+- 题库包是静态资源，默认不导入——本地存储只有约 5MB，1049 题一次性写入会挤掉其他数据，因此做成"点一下才导入"。
+- 3 道题的原题配图未随包分发，解析里已标注「原题含图片，图片未随题库包提供」，不影响作答与判分。
 
 **练习**
 - 题型筛选（单选/多选/判断/填空/简答，可多选）、来源（全部/仅错题本/仅收藏）
@@ -54,17 +70,18 @@
 
 ```
 shiroha-quiz-web/
+├── public/packs/              # 题库库：6 套题库包 + index.json
 ├── index.html                 # 挂载点 + 内联 favicon
 ├── package.json
 ├── tsconfig.json              # strict + noUnusedLocals
 ├── vite.config.ts             # base './'，dev 5174 / preview 4174
 ├── scripts/
-│   ├── e2e.mjs                # Playwright 冒烟（35 项）
+│   ├── e2e.mjs                # Playwright 冒烟（41 项）
 │   └── out/                   # 运行截图（gitignore）
 └── src/
     ├── main.ts                # 首次访问注入演示题库、应用主题、落盘
     ├── App.vue                # 侧边导航 + 顶栏（题库切换/开始刷题）+ 移动端抽屉
-    ├── router.ts              # 10 条 hash 路由
+    ├── router.ts              # 11 条 hash 路由
     ├── styles.css             # 设计令牌（浅/深）+ 全部组件样式，591 行
     ├── types.ts               # Question/Bank/WrongEntry/StudyRecord/AppState 等
     ├── data/demo.ts           # 演示题库（全题型 8 题 + 心理健康 250 题）
@@ -81,8 +98,8 @@ shiroha-quiz-web/
     │   ├── QuestionCard.vue   # 题卡：题干/选项/填空/简答/结果面板
     │   ├── AnswerSheet.vue    # 考试答题卡
     │   └── EmptyState.vue     # 空状态
-    └── views/                 # Home/Banks/Import/Practice/Exam/Wrongbook/
-                               # Favorites/Records/Stats/Settings 共 10 个页面
+    └── views/                 # Home/Banks/Import/Library/Practice/Exam/Wrongbook/
+                               # Favorites/Records/Stats/Settings 共 11 个页面
 ```
 
 ## 部署（GitHub Pages）
@@ -199,7 +216,7 @@ npm run preview        # 一个终端
 npm run e2e            # 另一个终端，需本机 Edge
 ```
 
-覆盖：首页渲染/导航/内置题库、练习 8 种题型作答与判分（含多选少选、简答自评）、练习小结、
+覆盖：首页渲染/导航/内置题库、练习 8 种题型作答与判分（含多选少选、简答自评）、练习小结、题库库导入、
 考试 4 题交卷与按题型统计、错题本重练、收藏、统计图表、记录展开、文本导入、深色主题持久化、
 答对自动下一题、无控制台报错。截图输出到 `scripts/out/`。
 
@@ -219,6 +236,7 @@ npm run e2e            # 另一个终端，需本机 Edge
 ## 已知限制
 
 - 所有数据只在本机浏览器，换设备/清缓存会丢，需先导出备份。
+- 题库库全部导入约 1.9MB（localStorage 按 UTF-16 计），加上做题记录后接近 5MB 上限；导入页会显示已用空间，超过 4.2MB 时批量导入自动停止。
 - 单题库题量很大时（>5000 题）首次解析与 localStorage 写入会变慢，尚未做分库懒加载。
 - 简答题按自评计分，统计中的「正确率」包含自评结果。
 
