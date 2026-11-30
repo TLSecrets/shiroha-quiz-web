@@ -1,5 +1,7 @@
 # Shiroha Quiz Web · 轻量刷题（从零实现版）
 
+**在线使用**：<https://tlsecrets.github.io/shiroha-quiz-web/>　·　**仓库**：<https://github.com/TLSecrets/shiroha-quiz-web>
+
 一个纯前端、零后端的刷题 Web 应用，参考 [reiqr/shiroha-quiz](https://github.com/reiqr/shiroha-quiz) 的 Web 版行为独立重写：
 题库导入与管理、顺序/随机练习、限时模拟考试、错题本、收藏、学习记录、统计与备份。
 
@@ -82,6 +84,19 @@ shiroha-quiz-web/
     └── views/                 # Home/Banks/Import/Practice/Exam/Wrongbook/
                                # Favorites/Records/Stats/Settings 共 10 个页面
 ```
+
+## 部署（GitHub Pages）
+
+生产站点跑在 `gh-pages` 分支，主分支只放源码：
+
+```bash
+GH_TOKEN=ghp_xxx npm run deploy:build   # 构建 + 推送 dist 到 gh-pages
+GH_REPO=TLSecrets/shiroha-quiz-web      # 可选：换仓库
+```
+
+- 构建用 `base: './'` + hash 路由，因此可以直接跑在 `<user>.github.io/<repo>/` 子路径下，无需 rewrite；
+- 首次推送 `gh-pages` 后 GitHub 会自动开启 Pages（源：gh-pages / 根目录），此后每次 `deploy` 约 20~40 秒生效；
+- `scripts/deploy-pages.mjs` 会把 dist 复制到临时目录、加 `.nojekyll`，再单独提交推送，避免污染主分支历史。
 
 ## 本地运行
 
