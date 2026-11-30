@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-11-30T13:55:34.230Z",
+  "total": 1049,
+  "packs": [
+    {
+      "id": "pack-xigai",
+      "name": "习概",
+      "description": "习近平新时代中国特色社会主义思想概论（337 题，含 P1–P17 章节标记）",
+      "file": "xigai.json",
+      "questions": 337,
+      "byType": {
+        "single": 197,
+        "multiple": 56,
+        "judge": 84
+      },
+      "sizeKB": 113,
+      "withMedia": 0
+    },
+    {
+      "id": "pack-japanese",
+      "name": "大学日语Ⅲ",
+      "description": "单词读音、汉字、外来语、文法（303 题，含 65 道填空）",
+      "file": "japanese.json",
+      "questions": 303,
+      "byType": {
+        "single": 238,
+        "blank": 65
+      },
+      "sizeKB": 93,
+      "withMedia": 0
+    },
+    {
+      "id": "pack-rtos",
+      "name": "实时操作系统",
+      "description": "RT-Thread 实时操作系统（72 题，含 15 道多空填空）",
+      "file": "rtos.json",
+      "questions": 72,
+      "byType": {
+        "blank": 46,
+        "single": 26
+      },
+      "sizeKB": 39,
+      "withMedia": 0
+    },
+    {
+      "id": "pack-embed",
+      "name": "嵌入式应用开发",
+      "description": "嵌入式应用开发课程题库（167 题，含多空填空与判断题）",
+      "file": "embed.json",
+      "questions": 167,
+      "byType": {
+        "single": 99,
+        "multiple": 11,
+        "blank": 15,
+        "judge": 42
+      },
+      "sizeKB": 52,
+      "withMedia": 3
+    },
+    {
+      "id": "pack-comm",
+      "name": "通信系统原理",
+      "description": "通信系统原理（70 题，含简答题，需自评）",
+      "file": "comm.json",
+      "questions": 70,
+      "byType": {
+        "single": 32,
+        "judge": 34,
+        "short": 4
+      },
+      "sizeKB": 23,
+      "withMedia": 3
+    },
+    {
+      "id": "pack-qingxing",
+      "name": "青星赛心理健康",
+      "description": "青星赛心理健康刷题站（100 题，全部单选）",
+      "file": "qingxing.json",
+      "questions": 100,
+      "byType": {
+        "single": 100
+      },
+      "sizeKB": 35,
+      "withMedia": 0
+    }
+  ]
+}
