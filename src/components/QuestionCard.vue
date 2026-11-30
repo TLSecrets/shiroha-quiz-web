@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import type { Judged, QOption, Question } from '../types'
 import { TYPE_LABEL } from '../types'
-import { renderRich } from '../utils/text'
+import { packImageUrl, renderRich } from '../utils/text'
 
 const props = defineProps<{
   question: Question
@@ -46,6 +46,9 @@ const answerText = computed(() => {
 
 const blankCount = computed(() => Math.max(1, q.value.answer.length))
 
+/** 题图：题库包内的相对路径（images/xxx.png），以站点 base 解析 */
+const imageSrc = computed(() => packImageUrl(q.value.image))
+
 function optionState(key: string) {
   const isPicked = props.keys.includes(key)
   const isAnswer = showAnswer.value && q.value.answer.includes(key)
@@ -86,6 +89,10 @@ function blankInput(event: Event, i: number) {
     </header>
 
     <div class="q-stem" v-html="renderRich(q.stem)"></div>
+
+    <figure v-if="imageSrc" class="q-figure">
+      <img :src="imageSrc" alt="原题配图" loading="lazy" />
+    </figure>
 
     <!-- 选择题 / 判断题 -->
     <div v-if="q.type !== 'blank' && q.type !== 'short'" class="options" :class="{ multiple }">

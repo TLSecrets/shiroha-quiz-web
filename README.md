@@ -18,7 +18,7 @@
 | 路由 | vue-router 4（hash 模式） | 免服务端 rewrite，GitHub Pages 可直接跑 |
 | 公式 | KaTeX 0.16 | 题干/选项/解析里的 `$...$`、`$$...$$`、`\(...\)` 渲染 |
 | 存储 | localStorage 单键 `shiroha_quiz_web_v1` | 全量状态（题库/错题/收藏/记录/设置）一次写盘，250ms 去抖 |
-| 测试 | playwright-core + 本机 Edge | `scripts/e2e.mjs`，41 项断言覆盖全部核心流程 |
+| 测试 | playwright-core + 本机 Edge | `scripts/e2e.mjs`，43 项断言覆盖全部核心流程 |
 
 ## 功能
 
@@ -41,7 +41,7 @@
 | — | **合计** | **1049** | 单选 772 / 判断 269 / 多选 134 / 填空 128 / 简答 6 | 355 KB |
 
 - 题库包是静态资源，默认不导入——本地存储只有约 5MB，1049 题一次性写入会挤掉其他数据，因此做成"点一下才导入"。
-- 6 道题（嵌入式 3 题、通信原理 3 题）的原题配图未随包分发，解析里已标注「原题含图片，图片未随题库包提供」，不影响作答与判分。
+- 有 6 道题带原题配图（嵌入式 3 题、通信原理 3 题），图片已随包放在 `public/packs/images/`，题干下方直接渲染（题库包 JSON 里的 `image` 字段是相对 `packs/` 的路径）。
 
 **练习**
 - 题型筛选（单选/多选/判断/填空/简答，可多选）、来源（全部/仅错题本/仅收藏）
@@ -70,13 +70,13 @@
 
 ```
 shiroha-quiz-web/
-├── public/packs/              # 题库库：6 套题库包 + index.json
+├── public/packs/              # 题库库：6 套题库包 + index.json + images/（原题配图）
 ├── index.html                 # 挂载点 + 内联 favicon
 ├── package.json
 ├── tsconfig.json              # strict + noUnusedLocals
 ├── vite.config.ts             # base './'，dev 5174 / preview 4174
 ├── scripts/
-│   ├── e2e.mjs                # Playwright 冒烟（41 项）
+│   ├── e2e.mjs                # Playwright 冒烟（43 项）
 │   └── out/                   # 运行截图（gitignore）
 └── src/
     ├── main.ts                # 首次访问注入演示题库、应用主题、落盘
@@ -107,7 +107,8 @@ shiroha-quiz-web/
 生产站点跑在 `gh-pages` 分支，主分支只放源码：
 
 ```bash
-GH_TOKEN=ghp_xxx npm run deploy:build   # 构建 + 推送 dist 到 gh-pages
+GH_TOKEN=ghp_xxx npm run deploy:build   # 构建 + 用 git 推送 dist 到 gh-pages
+GH_TOKEN=ghp_xxx npm run deploy:api     # 同样发 gh-pages，但走 REST API（github.com:443 被重置时用）
 GH_REPO=TLSecrets/shiroha-quiz-web      # 可选：换仓库
 ```
 

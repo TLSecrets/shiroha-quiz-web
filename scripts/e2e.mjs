@@ -232,6 +232,18 @@ try {
   const banksText = await text('.bank-list')
   check('新题库可在题库页看到', banksText.includes(firstPackName.trim()), firstPackName.trim())
 
+  const imgProbe = await page.evaluate(async () => {
+    const list = ['images/embed-111.png', 'images/embed-132.png', 'images/embed-140.png', 'images/comm-37.png', 'images/comm-38.png', 'images/comm-39.png']
+    const out = []
+    for (const p of list) {
+      const r = await fetch(new URL('packs/' + p, document.baseURI))
+      const b = await r.blob()
+      out.push({ p, status: r.status, size: b.size })
+    }
+    return out
+  })
+  check('题库包 6 张原题配图可加载', imgProbe.every((x) => x.status === 200 && x.size > 1000), imgProbe.map((x) => x.size).join('/'))
+
   /* ---------- 9. 设置与持久化 ---------- */
   await go('#/settings', '.theme-cards')
   await page.locator('.theme-card', { hasText: '深色' }).click()
@@ -265,6 +277,21 @@ try {
   const secondStem = await text('.q-stem')
   check('答对后自动跳到下一题', progressText.includes('2 /') && secondStem !== firstStem, progressText.replace(/\s+/g, ' '))
   await page.screenshot({ path: join(OUT, '09-autonext.png') })
+
+  /* ---------- 10b. 原题配图在题目里渲染 ---------- */
+  await go('#/library', '.pack-grid')
+  const commPack = page.locator('.pack-card', { hasText: '通信系统原理' }).first()
+  await commPack.getByRole('button', { name: /导入题库|重新导入/ }).click()
+  await page.waitForSelector('.alert.ok', { timeout: 15000 })
+  await go('#/banks', '.bank-card')
+  await page.locator('input[placeholder*="搜索"]').first().fill('分别画出DSB')
+  await sleep(400)
+  await page.locator('tbody tr').first().getByRole('button', { name: '查看' }).click()
+  await page.waitForSelector('.modal img', { timeout: 8000 })
+  const figOK = await page.$eval('.modal img', (img) => img.naturalWidth > 0 && img.src.includes('/packs/images/'))
+  check('题目详情渲染原题配图', figOK, 'comm-37.png')
+  await page.locator('.modal .icon-btn').first().click()
+  await page.screenshot({ path: join(OUT, '10b-figure.png') })
 
   /* ---------- 11. 无控制台报错 ---------- */
   check('无控制台/页面错误', errors.length === 0, errors.slice(0, 3).join(' | '))

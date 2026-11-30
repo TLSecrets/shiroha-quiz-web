@@ -377,6 +377,12 @@ code { background: var(--card-strong); padding: 1px 5px; border-radius: 5px; fon
 .q-stem { font-size: 17.5px; line-height: 1.65; font-weight: 500; }
 .q-stem .katex { font-size: 1.05em; }
 
+.q-figure { margin: 14px 0 4px; }
+.q-figure img {
+  display: block; max-width: 100%; max-height: 420px; width: auto;
+  border: 1px solid var(--line); border-radius: 10px; padding: 6px; background: #fff;
+}
+
 .options { display: flex; flex-direction: column; gap: 10px; }
 .option {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;

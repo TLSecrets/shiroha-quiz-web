@@ -108,3 +108,8 @@ export function formatDuration(ms: number): string {
   const s = total % 60
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
+
+/** 题库包内的图片路径（packs/images/xxx.png）→ 可在页面直接引用的绝对 URL */
+export function packImageUrl(p?: string): string {
+  return p ? new URL('packs/' + p, document.baseURI).href : ''
+}

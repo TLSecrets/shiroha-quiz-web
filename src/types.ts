@@ -28,6 +28,8 @@ export interface Question {
   score: number
   /** 章节 / 分类 */
   category?: string
+  /** 题图：相对 packs/ 的路径，如 images/comm-37.png */
+  image?: string
   /** 多空填空：每个空的可接受答案（包含 answer 中的那一项） */
   blanks?: string[][]
 }

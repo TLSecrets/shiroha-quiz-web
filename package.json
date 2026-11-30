@@ -11,7 +11,8 @@
     "e2e": "node scripts/e2e.mjs",
     "deploy": "node scripts/deploy-pages.mjs",
     "deploy:build": "npm run build && npm run deploy",
-    "e2e:online": "node scripts/e2e-online.mjs"
+    "e2e:online": "node scripts/e2e-online.mjs",
+    "deploy:api": "vite build && node scripts/deploy-pages-api.mjs"
   },
   "dependencies": {
     "katex": "^0.16.11",

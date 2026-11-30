@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { activeBank, bankById, deleteBank, deleteQuestion, renameBank, setActiveBank, state, stats, updateBankDescription } from '../store'
 import { TYPE_LABEL, TYPE_ORDER, type QType } from '../types'
-import { formatDate, renderRich, short } from '../utils/text'
+import { formatDate, packImageUrl, renderRich, short } from '../utils/text'
 import type { Question } from '../types'
 import EmptyState from '../components/EmptyState.vue'
 
@@ -184,6 +184,9 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '')
             <span v-if="detail.category" class="chip">{{ detail.category }}</span>
           </div>
           <div class="q-stem" v-html="renderRich(detail.stem)"></div>
+          <figure v-if="detail.image" class="q-figure">
+            <img :src="packImageUrl(detail.image)" alt="原题配图" />
+          </figure>
           <ul class="plain-options">
             <li v-for="o in detail.options" :key="o.key"><b>{{ o.key }}</b> {{ o.text }}</li>
           </ul>
