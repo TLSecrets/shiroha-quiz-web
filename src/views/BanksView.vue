@@ -8,6 +8,11 @@ import type { Question } from '../types'
 import EmptyState from '../components/EmptyState.vue'
 
 const router = useRouter()
+
+/** 表格里的答案简写：选择题拼字母，填空/简答按空用；分隔，避免多空答案粘在一起 */
+function answerLabel(q: Question): string {
+  return q.type === 'blank' || q.type === 'short' ? q.answer.join('；') : q.answer.join('')
+}
 const bank = computed(() => activeBank())
 const editingId = ref('')
 const editName = ref('')
@@ -152,7 +157,7 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '')
                 <td class="muted">{{ i + 1 }}</td>
                 <td><span class="tag" :class="'tag-' + q.type">{{ TYPE_LABEL[q.type] }}</span></td>
                 <td class="cell-stem">{{ short(q.stem, 70) }}</td>
-                <td>{{ q.answer.join('') }}</td>
+                <td>{{ answerLabel(q) }}</td>
                 <td class="muted">{{ q.category || '—' }}</td>
                 <td class="cell-actions">
                   <button class="link-btn" @click="detail = q">查看</button>
